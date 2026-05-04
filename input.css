@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #1E293B; /* Deep Navy */
+  --color-brand-accent: #B45309; /* Muted Amber/Gold for elegance */
+  --color-brand-bg: #F8FAFC;
+  
+  --font-sans: "Inter", sans-serif;
+  --font-serif: "Playfair Display", serif;
+  
+  --letter-spacing-tightest: -.02em;
+}
+
+@layer base {
+  body {
+    @apply bg-[#F8FAFC] text-[#1E293B] antialiased selection:bg-[#1E293B] selection:text-white;
+  }
+
+  h1, h2, h3 {
+    @apply font-serif tracking-tight;
+  }
+}
+
+@layer components {
+  .btn-elegant {
+    @apply px-10 py-4 bg-[#1E293B] text-white font-sans font-semibold uppercase text-[10px] tracking-widest transition-all duration-500 hover:bg-[#B45309] shadow-lg shadow-slate-900/10 hover:shadow-amber-900/20;
+  }
+
+  .btn-outline-elegant {
+    @apply px-10 py-4 border border-[#1E293B] text-[#1E293B] font-sans font-semibold uppercase text-[10px] tracking-widest transition-all duration-500 hover:border-[#B45309] hover:text-[#B45309];
+  }
+
+  .glass-card {
+    @apply bg-white border border-slate-200 p-12 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all duration-500;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-slate-50;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 hover:bg-slate-300 transition-colors;
+}
+
+/* Reveal Animation */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.active {
+  opacity: 1;
+  transform: translateY(0);
+}
